@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wedding-invite
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: wedding-invite
+  template:
+    metadata:
+      labels:
+        app: wedding-invite
+    spec:
+      containers:
+        - name: web
+          # DOCKERHUB_USER is replaced by the GitHub Actions workflow
+          image: DOCKERHUB_USER/wedding-invite:latest
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 3
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits:   { cpu: 200m, memory: 128Mi }

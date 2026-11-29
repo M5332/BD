@@ -1,0 +1,10 @@
+service:
+  annotations:
+    # CHANGE: this gives <label>.<region>.cloudapp.azure.com (must be unique in the region)
+    service.beta.kubernetes.io/azure-dns-label-name: manoj-wedding
+    service.beta.kubernetes.io/azure-load-balancer-health-probe-protocol: tcp
+
+providers:
+  kubernetesIngress:
+    publishedService:
+      enabled: true

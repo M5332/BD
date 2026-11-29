@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: wedding-invite
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - manoj-wedding.centralindia.cloudapp.azure.com   # CHANGE if you change the DNS label (or use your own domain)
+      secretName: wedding-tls
+  rules:
+    - host: manoj-wedding.centralindia.cloudapp.azure.com # CHANGE (same value as above)
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: wedding-invite
+                port:
+                  number: 80
