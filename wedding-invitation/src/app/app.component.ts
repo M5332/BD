@@ -8,8 +8,8 @@ import { Component, OnDestroy } from '@angular/core';
 })
 export class AppComponent implements OnDestroy {
   readonly invitation = {
-    partnerOne: 'Aarav',
-    partnerTwo: 'Ananya',
+    partnerOne: 'Alekhya',
+    partnerTwo: 'Manoj',
     date: 'Sunday, 25 October 2026',
     venue: 'The Garden House, Jaipur',
     videoPath: 'assets/wedding-invitation.mp4'

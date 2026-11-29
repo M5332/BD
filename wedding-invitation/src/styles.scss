@@ -254,6 +254,19 @@ p {
   width: 100%;
 }
 
+.couple-photo {
+  position: absolute;
+  z-index: 3;
+  right: 2%;
+  bottom: 0;
+  left: 2%;
+  width: 96%;
+  height: 88%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 18px 24px rgba(89, 84, 64, .16));
+}
+
 .hill-back {
   fill: #a9b69a;
 }

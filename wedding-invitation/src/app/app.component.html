@@ -1,6 +1,6 @@
 <header class="topbar">
-  <a class="wordmark" href="#home" aria-label="Aarav and Ananya, home">
-    <span class="wordmark-mark">A<span>&</span>A</span>
+  <a class="wordmark" href="#home" aria-label="Alekhya and Manoj, home">
+    <span class="wordmark-mark">A<span>&</span>M</span>
     <span class="wordmark-caption">A day to remember</span>
   </a>
   <nav aria-label="Main navigation">
@@ -20,10 +20,11 @@
       <a class="text-link" href="#film">Come see what we’re celebrating <span aria-hidden="true">↓</span></a>
     </div>
 
-    <div class="hero-art" aria-label="Illustration of a garden wedding at sunset">
+    <div class="hero-art" aria-label="Alekhya and Manoj">
       <div class="sun"></div>
       <div class="art-caption"><span>A LITTLE LOVE</span><span>A LOT OF JOY</span></div>
       <div class="art-date">25 <span>·</span> 10 <span>·</span> 26</div>
+      <img class="couple-photo" src="assets/manoj-alekhya.png" alt="Alekhya and Manoj">
       <svg class="garden-art" viewBox="0 0 680 520" role="img" aria-hidden="true">
         <path class="hill hill-back" d="M0 320 Q155 245 306 310 T680 270 V520 H0Z" />
         <path class="hill hill-front" d="M0 375 Q155 310 310 382 T680 335 V520 H0Z" />
@@ -57,7 +58,7 @@
       <div class="film-scene" [class.film-scene-hidden]="!videoHasError">
         <video #invitationVideo class="invitation-video" autoplay muted loop playsinline controls preload="metadata"
           [src]="invitation.videoPath" (error)="onVideoError()"
-          aria-label="Aarav and Ananya's wedding invitation video">
+          aria-label="Alekhya and Manoj's wedding invitation video">
           Your browser does not support embedded videos.
         </video>
         <button class="audio-toggle" type="button" (click)="toggleVideoAudio(invitationVideo)"

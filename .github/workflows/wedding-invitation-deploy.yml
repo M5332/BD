@@ -23,17 +23,16 @@ permissions:
   contents: read
 
 # Configure these under Settings > Secrets and variables > Actions:
-# Variables: AKS_RESOURCE_GROUP, AKS_CLUSTER_NAME; deploy also needs ACR_NAME and WEDDING_HOST.
-# Secret: AZURE_CREDENTIALS. Optional variables: INGRESS_PUBLIC_IP.
+# Variables: AKS_RESOURCE_GROUP, AKS_CLUSTER_NAME, WEDDING_HOST; deploy also needs WEDDING_DOCKERHUB_IMAGE.
+# Secrets: AZURE_CREDENTIALS, DOCKERHUB_USERNAME, DOCKERHUB_TOKEN. Optional variable: INGRESS_PUBLIC_IP.
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     env:
-      ACR_NAME: ${{ vars.ACR_NAME }}
+      WEDDING_DOCKERHUB_IMAGE: ${{ vars.WEDDING_DOCKERHUB_IMAGE }}
       AKS_RESOURCE_GROUP: ${{ vars.AKS_RESOURCE_GROUP }}
       AKS_CLUSTER_NAME: ${{ vars.AKS_CLUSTER_NAME }}
       WEDDING_HOST: ${{ vars.WEDDING_HOST }}
-      IMAGE_NAME: wedding-invitation
       IMAGE_TAG: ${{ github.sha }}
       APP_NAMESPACE: wedding-invitation
       APP_ACTION: ${{ github.event_name == 'push' && 'deploy' || inputs.action }}
@@ -48,7 +47,7 @@ jobs:
           test -n "$AKS_RESOURCE_GROUP" || (echo "Missing AKS_RESOURCE_GROUP. Add it under repository Settings > Secrets and variables > Actions > Variables." >&2; exit 1)
           test -n "$AKS_CLUSTER_NAME" || (echo "Missing AKS_CLUSTER_NAME. Add it under repository Settings > Secrets and variables > Actions > Variables." >&2; exit 1)
           if [ "$APP_ACTION" = "deploy" ]; then
-            test -n "$ACR_NAME" || (echo "Missing ACR_NAME. Add it under repository Settings > Secrets and variables > Actions > Variables; it must match Terraform." >&2; exit 1)
+            test -n "$WEDDING_DOCKERHUB_IMAGE" || (echo "Missing WEDDING_DOCKERHUB_IMAGE. Set it to your Docker Hub username/repository under repository Settings > Secrets and variables > Actions > Variables." >&2; exit 1)
             test -n "$WEDDING_HOST" || (echo "Missing WEDDING_HOST. Add it under repository Settings > Secrets and variables > Actions > Variables; use the DNS hostname." >&2; exit 1)
           fi
 
@@ -57,12 +56,12 @@ jobs:
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
 
-      - name: Log in to ACR
-        id: acr
+      - name: Log in to Docker Hub
         if: env.APP_ACTION == 'deploy'
-        run: |
-          az acr login --name "$ACR_NAME"
-          echo "login-server=$(az acr show --name "$ACR_NAME" --query loginServer --output tsv)" >> "$GITHUB_OUTPUT"
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -76,8 +75,8 @@ jobs:
           file: ./wedding-invitation/Dockerfile
           push: true
           tags: |
-            ${{ steps.acr.outputs.login-server }}/wedding-invitation:${{ github.sha }}
-            ${{ steps.acr.outputs.login-server }}/wedding-invitation:latest
+            docker.io/${{ env.WEDDING_DOCKERHUB_IMAGE }}:${{ github.sha }}
+            docker.io/${{ env.WEDDING_DOCKERHUB_IMAGE }}:latest
 
       - name: Set AKS context
         uses: azure/aks-set-context@v4
@@ -116,13 +115,27 @@ jobs:
           kubectl create namespace "$APP_NAMESPACE" \
             --dry-run=client --output=yaml | kubectl apply --filename=-
 
+      - name: Configure Docker Hub image pull credentials
+        if: env.APP_ACTION == 'deploy'
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          kubectl create secret docker-registry dockerhub \
+            --namespace "$APP_NAMESPACE" \
+            --docker-server=https://index.docker.io/v1/ \
+            --docker-username="$DOCKERHUB_USERNAME" \
+            --docker-password="$DOCKERHUB_TOKEN" \
+            --dry-run=client --output=yaml | kubectl apply --filename=-
+
       - name: Deploy wedding invitation with Helm
         if: env.APP_ACTION == 'deploy'
         run: |
           helm upgrade --install wedding-invitation ./deploy/helm/wedding-invitation \
             --namespace "$APP_NAMESPACE" \
-            --set-string image.repository="${{ steps.acr.outputs.login-server }}/$IMAGE_NAME" \
+            --set-string image.repository="docker.io/$WEDDING_DOCKERHUB_IMAGE" \
             --set-string image.tag="$IMAGE_TAG" \
+            --set-string 'imagePullSecrets[0].name=dockerhub' \
             --set-string ingress.host="$WEDDING_HOST"
           kubectl rollout status deployment/wedding-invitation \
             --namespace "$APP_NAMESPACE" --timeout=180s
@@ -153,12 +166,6 @@ jobs:
           helm list --namespace "$APP_NAMESPACE" --filter '^wedding-invitation$'
           kubectl get deployment,service,ingress --namespace "$APP_NAMESPACE" \
             -l app.kubernetes.io/instance=wedding-invitation
-
-          if [ -n "$ACR_NAME" ]; then
-            echo "Checking Azure Container Registry..."
-            az acr show --name "$ACR_NAME" \
-              --query '{name:name,loginServer:loginServer,provisioningState:provisioningState,sku:sku.name}' --output table
-          fi
 
           if [ -n "$INGRESS_PUBLIC_IP" ]; then
             echo "Ingress public IP: $INGRESS_PUBLIC_IP"

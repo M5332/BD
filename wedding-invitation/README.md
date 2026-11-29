@@ -31,17 +31,20 @@ The generated site is in `dist/wedding-invitation/browser` and can be deployed t
 
 ## Deploy to AKS
 
-The repository-level GitHub Actions workflow builds this project into an NGINX container, pushes it to Azure Container Registry, and deploys it to AKS with Helm. The deployed site is served under `/wedding/` using an NGINX ingress path rule.
+The repository-level GitHub Actions workflow builds this project into an NGINX container, pushes it to Docker Hub, and deploys it to AKS with Helm. The deployed site is served under `/wedding/` using an NGINX ingress path rule.
 
-1. Apply `az_tf` with a globally unique `acr_name`. Set `github_actions_principal_id` to the object ID of the service principal used by the workflow to grant it `AcrPush`. Set `dns_zone_name` to a domain hosted in Azure DNS and `dns_record_name` to the desired label (or `@` for the zone apex); leave the zone empty to skip DNS creation.
-2. Set repository Actions variables `ACR_NAME`, `AKS_RESOURCE_GROUP`, `AKS_CLUSTER_NAME`, and `WEDDING_HOST`. `ACR_NAME` must match Terraform, and `WEDDING_HOST` must match the Terraform DNS record. Set `INGRESS_PUBLIC_IP` to the Terraform `ingress_public_ip` output if the workflow identity cannot read public IP resources.
-3. Add the `AZURE_CREDENTIALS` Actions secret for a service principal with AKS access and the Terraform-granted `AcrPush` role.
-4. Push a change to `main` or `deploy`, or run the `Build and deploy wedding invitation` workflow manually.
+1. Set the Docker Hub repository to public or use the Docker Hub credentials below for image pulls. Set `dns_zone_name` in `az_tf` to a domain hosted in Azure DNS and `dns_record_name` to the desired label (or `@` for the zone apex); leave the zone empty to skip DNS creation.
+2. Set repository Actions variables `WEDDING_DOCKERHUB_IMAGE` (Docker Hub `username/repository`), `AKS_RESOURCE_GROUP`, `AKS_CLUSTER_NAME`, and `WEDDING_HOST`. `WEDDING_HOST` must match the Terraform DNS record. Set `INGRESS_PUBLIC_IP` to the Terraform `ingress_public_ip` output if the workflow identity cannot read public IP resources.
+3. Add the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` Actions secrets for a Docker Hub account with permission to push to the repository. The workflow also configures AKS to use these credentials when pulling the image.
+4. Add the `AZURE_CREDENTIALS` Actions secret for a service principal with AKS access.
+5. Push a change to `main` or `deploy`, or run the `Build and deploy wedding invitation` workflow manually.
 
 To manage the wedding app from GitHub Actions, open **Actions > Build and deploy wedding invitation > Run workflow** and select:
 
-- `deploy` - build and push the image, ensure the ingress controller is installed, and deploy or upgrade the Helm release.
-- `uninstall` - uninstall only the `wedding-invitation` Helm release while leaving AKS, ACR, DNS, and the ingress controller in place.
-- `check-infra` - verify the AKS cluster, ingress controller, Helm release, ACR, public IP, and configured DNS hostname.
+- `deploy` - build and push the image to Docker Hub, ensure the ingress controller is installed, and deploy or upgrade the Helm release.
+- `uninstall` - uninstall only the `wedding-invitation` Helm release while leaving AKS, DNS, and the ingress controller in place.
+- `check-infra` - verify the AKS cluster, ingress controller, Helm release, public IP, and configured DNS hostname.
 
 The Terraform DNS zone must be delegated to the Azure nameservers shown in the zone before the hostname resolves publicly.
+
+Terraform no longer provisions ACR or registry role assignments. If an ACR is already tracked in Terraform state, review the plan before applying this change because Terraform will remove those resources.

@@ -1,9 +1,11 @@
 replicaCount: 2
 
 image:
-  repository: weddinginvitationacr.azurecr.io/wedding-invitation
+  repository: docker.io/your-dockerhub-username/wedding-invitation
   tag: latest
   pullPolicy: IfNotPresent
+
+imagePullSecrets: []
 
 service:
   type: NodePort
