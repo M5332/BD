@@ -94,8 +94,12 @@ jobs:
         if: env.APP_ACTION == 'deploy'
         run: |
           if [ -z "$INGRESS_PUBLIC_IP" ]; then
-            INGRESS_PUBLIC_IP=$(az network public-ip show \
+            NODE_RESOURCE_GROUP=$(az aks show \
               --resource-group "$AKS_RESOURCE_GROUP" \
+              --name "$AKS_CLUSTER_NAME" \
+              --query nodeResourceGroup --output tsv)
+            INGRESS_PUBLIC_IP=$(az network public-ip show \
+              --resource-group "$NODE_RESOURCE_GROUP" \
               --name wedding-ingress-ip \
               --query ipAddress --output tsv)
           fi
@@ -170,8 +174,12 @@ jobs:
           if [ -n "$INGRESS_PUBLIC_IP" ]; then
             echo "Ingress public IP: $INGRESS_PUBLIC_IP"
           else
-            az network public-ip show \
+            NODE_RESOURCE_GROUP=$(az aks show \
               --resource-group "$AKS_RESOURCE_GROUP" \
+              --name "$AKS_CLUSTER_NAME" \
+              --query nodeResourceGroup --output tsv)
+            az network public-ip show \
+              --resource-group "$NODE_RESOURCE_GROUP" \
               --name wedding-ingress-ip \
               --query '{name:name,ipAddress:ipAddress,provisioningState:provisioningState}' --output table
           fi

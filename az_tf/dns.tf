@@ -1,6 +1,6 @@
 resource "azurerm_public_ip" "ingress" {
   name                = "wedding-ingress-ip"
-  resource_group_name = data.azurerm_resource_group.rg.name
+  resource_group_name = azurerm_kubernetes_cluster.aks.node_resource_group
   location            = var.location
   allocation_method   = "Static"
   sku                 = "Standard"
