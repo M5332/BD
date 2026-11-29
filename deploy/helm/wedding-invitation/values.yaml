@@ -1,7 +1,7 @@
 replicaCount: 2
 
 image:
-  repository: docker.io/your-dockerhub-username/wedding-invitation
+  repository: docker.io/jency1701/wedding-invitation
   tag: latest
   pullPolicy: IfNotPresent
 
