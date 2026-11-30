@@ -92,5 +92,5 @@ jobs:
             fi
             sleep 10
           done
-          test -n "$EXTERNAL_IP" || (echo "Static public IP was not assigned to the invitation service." >&2; exit 1)
+          test -n "$EXTERNAL_IP" || (echo "Public IP was not assigned to the invitation service." >&2; exit 1)
           echo "Wedding invitation URL: http://$EXTERNAL_IP/"

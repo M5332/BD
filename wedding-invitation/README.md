@@ -14,23 +14,22 @@ A static, responsive invitation site served by Nginx and deployed to AKS. The pa
 
 3. Open `http://localhost:8080`.
 
-## Stable public URL on AKS
+## Public URL on AKS
 
-The site is exposed through an Azure LoadBalancer service bound to a static Standard public IP. The IP remains stable while the Azure resource is retained. It is an IP-based URL (`http://<IP>`), not a memorable hostname; using a custom domain later will require owning a domain and adding DNS.
+The site is exposed through an Azure LoadBalancer service. AKS provisions its public IP dynamically, so the IP-based URL (`http://<IP>`) may change if the service is recreated. A custom domain requires owning a domain and configuring DNS.
 
-1. From `az_tf`, review the Terraform plan and apply it to create the static public IP and grant the AKS identity permission to use it:
+1. If you have not created the AKS cluster yet, review the Terraform plan and apply it from `az_tf`:
 
    ```sh
    terraform init
    terraform plan
    terraform apply
-   terraform output wedding_invitation_public_ip
    ```
 
    This modifies Azure resources and may incur charges. Do not apply until you have reviewed the plan and confirmed the selected subscription and cluster.
 
 2. Push this repository to GitHub. Under **Settings → Secrets and variables → Actions**, add variables `AKS_RESOURCE_GROUP`, `AKS_CLUSTER_NAME`, and `WEDDING_DOCKERHUB_IMAGE` (a public Docker Hub repository). Add secrets `AZURE_CREDENTIALS`, `DOCKERHUB_USERNAME`, and `DOCKERHUB_TOKEN`.
 3. Run **Build and deploy wedding invitation**, or push a change to the invitation or Helm chart on `main` or `deploy`. The workflow builds and publishes the image, then installs the chart to the `wedding-invitation` namespace.
-4. Open `http://<static-IP>` using the Terraform output or the URL printed by the workflow.
+4. Open the public IP URL printed by the workflow. You can also find it with `kubectl get service wedding-invitation --namespace wedding-invitation`.
 
-The cluster and static IP must remain running for the page to be available. Azure AKS nodes and the public IP may incur ongoing costs.
+The cluster and LoadBalancer service must remain running for the page to be available. Azure AKS nodes and load balancer resources may incur ongoing costs.

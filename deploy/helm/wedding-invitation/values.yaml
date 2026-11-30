@@ -12,8 +12,6 @@ service:
   type: LoadBalancer
   port: 80
   targetPort: 8080
-  annotations:
-    service.beta.kubernetes.io/azure-pip-name: wedding-invitation-ip
 
 resources:
   requests:
