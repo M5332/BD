@@ -1,18 +1,24 @@
 replicaCount: 2
 
 image:
-  repository: docker.io/jency1701/wedding-invitation
+  repository: docker.io/your-dockerhub-user/wedding-invitation
   tag: latest
   pullPolicy: IfNotPresent
 
-imagePullSecrets: []
+imagePullSecrets:
+  - name: dockerhub
 
 service:
-  type: NodePort
+  type: LoadBalancer
   port: 80
+  targetPort: 8080
+  annotations:
+    service.beta.kubernetes.io/azure-pip-name: wedding-invitation-ip
 
-ingress:
-  enabled: true
-  className: nginx
-  host: invitation.example.com
-  path: /wedding(/|$)(.*)
+resources:
+  requests:
+    cpu: 25m
+    memory: 32Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi

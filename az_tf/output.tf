@@ -7,10 +7,7 @@ output "aks_cluster_name" {
   value = azurerm_kubernetes_cluster.aks.name
 }
 
-output "ingress_public_ip" {
-  value = azurerm_public_ip.ingress.ip_address
-}
-
-output "wedding_hostname" {
-  value = var.dns_zone_name == "" ? "" : (var.dns_record_name == "@" ? var.dns_zone_name : "${var.dns_record_name}.${var.dns_zone_name}")
+output "wedding_invitation_public_ip" {
+  description = "Static public IP for the wedding invitation LoadBalancer service."
+  value       = azurerm_public_ip.wedding_invitation.ip_address
 }

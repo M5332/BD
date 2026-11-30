@@ -53,13 +53,13 @@ FROM base AS final
 # GEcos stands for General Electric Comprehensive Operating System. In Linux, though, you can think of it simply as user information/comment fields
 #ARG UID=10001
 RUN adduser \
-    --disabled-password \ 
+    --disabled-password \
     --gecos "" \
     --home "/nonexistent" \
     --shell "/sbin/nologin" \
     --no-create-home \
-    jency
-USER jency
+    appuser
+USER appuser
 
 # Copy the executable from the "build" stage.
 COPY --from=build /bin/hello.sh /bin/

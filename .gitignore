@@ -1,3 +1,5 @@
 /.metadata/
 
 .terraform/
+**/terraform.tfstate*
+**/terraform.tfvars

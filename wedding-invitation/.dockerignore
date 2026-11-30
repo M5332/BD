@@ -1,5 +1,5 @@
-node_modules/
-.angular/
-dist/
-.git/
-npm-debug.log*
+.git
+.gitignore
+README.md
+node_modules
+dist
