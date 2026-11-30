@@ -9,9 +9,14 @@ imagePullSecrets:
   - name: dockerhub
 
 service:
-  type: LoadBalancer
+  type: ClusterIP
   port: 80
   targetPort: 8080
+
+ingress:
+  enabled: true
+  className: traefik
+  host: jency-wedding-invitation.eastus.cloudapp.azure.com
 
 resources:
   requests:

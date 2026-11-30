@@ -1,0 +1,26 @@
+gateway:
+  enabled: false
+
+gatewayClass:
+  enabled: false
+
+ingressClass:
+  enabled: true
+  isDefaultClass: false
+  name: traefik
+
+providers:
+  kubernetesCRD:
+    enabled: false
+  kubernetesGateway:
+    enabled: false
+  kubernetesIngress:
+    enabled: true
+    ingressClass: traefik
+
+service:
+  enabled: true
+  annotations:
+    service.beta.kubernetes.io/azure-dns-label-name: jency-wedding-invitation
+  spec:
+    type: LoadBalancer
