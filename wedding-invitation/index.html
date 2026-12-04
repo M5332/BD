@@ -3,91 +3,134 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f8f4ec">
+    <meta name="theme-color" content="#081a38">
     <meta name="description" content="Join Manoj and Alekhya for their wedding celebration.">
-    <title>Manoj weds Alekhya | Wedding Invitation</title>
+    <title>Mudda’s Wedding Invitation | Manoj weds Alekhya</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <script src="invitation.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=family-names">
+    <script src="invitation.js?v=clean-wedding-teaser" defer></script>
   </head>
   <body>
     <main>
-      <section class="invitation-step cover-step" id="cover-step" aria-labelledby="cover-title">
+      <section class="page-section cover-step" id="cover-step" aria-labelledby="cover-title">
         <div class="opening-stage" id="opening-stage">
-          <div class="couple-scene" id="couple-scene" role="img" aria-label="Manoj standing alone before the invitation is opened.">
-            <img class="portrait portrait-groom" src="groom.png" alt="">
-            <img class="portrait portrait-bride" src="bride.png" alt="" aria-hidden="true">
-          </div>
-          <div class="cover-card">
-            <p class="eyebrow">Together with our families</p>
-            <h1 class="cover-title" id="cover-title">Manoj weds Alekhya</h1>
-            <p class="cover-date" id="cover-date">21st DEC 2026</p>
-            <button class="button" id="open-invitation" type="button" aria-controls="couple-scene" aria-expanded="false">
-              Open the card
-            </button>
-          </div>
+          <span class="card-corner corner-top-left" aria-hidden="true">❧</span>
+          <span class="card-corner corner-top-right" aria-hidden="true">❧</span>
+          <span class="card-corner corner-bottom-left" aria-hidden="true">❧</span>
+          <span class="card-corner corner-bottom-right" aria-hidden="true">❧</span>
+          <p class="cover-intro">You are<br><span>invited to</span></p>
+          <div class="ornamental-divider" aria-hidden="true">❧ ❦ ❧</div>
+          <h1 class="cover-title" id="cover-title">
+            <span id="cover-groom-name">Manoj</span>
+            <span class="cover-and">weds</span>
+            <span id="cover-bride-name">Alekhya</span>
+          </h1>
+          <p class="cover-subtitle">Wedding Invitation</p>
+          <div class="ornamental-divider divider-bottom" aria-hidden="true">❧ ❦ ❧</div>
+          <button class="button cover-open-button" id="open-invitation" type="button" aria-controls="invitation-content" aria-expanded="false">
+            Open the invitation
+          </button>
         </div>
       </section>
 
-      <section class="invitation-step" id="teaser-step" aria-labelledby="teaser-title" hidden>
-        <div class="detail-card">
+      <div id="invitation-content" hidden>
+        <section class="page-section opened-hero" id="couple-step" aria-labelledby="opened-title">
+          <div class="couple-scene" id="couple-scene">
+            <img class="portrait portrait-groom" src="groom.png" alt="Groom Manoj">
+            <img class="portrait portrait-bride" src="bride.png" alt="Bride Alekhya">
+          </div>
+          <p class="eyebrow">Together with our families</p>
+          <h2 class="opened-title" id="opened-title">Mudda’s Wedding Invitation</h2>
+          <p class="cover-couple" id="cover-couple">Manoj weds Alekhya</p>
+        </section>
+
+        <section class="page-section date-reveal" id="date-reveal" aria-labelledby="date-title">
+          <p class="eyebrow">A day to remember</p>
+          <h2 id="date-title">The wedding date</h2>
+          <button class="button reveal-date-button" id="reveal-date-button" type="button" aria-controls="wedding-date countdown-grid countdown-message" aria-expanded="false">
+            Reveal date
+          </button>
+          <p class="cover-date" id="wedding-date" hidden>21st DEC 2026</p>
+          <div class="countdown-grid" id="countdown-grid" aria-live="off" hidden>
+            <div><span id="countdown-days">--</span><span>Days</span></div>
+            <div><span id="countdown-hours">--</span><span>Hours</span></div>
+            <div><span id="countdown-minutes">--</span><span>Minutes</span></div>
+            <div><span id="countdown-seconds">--</span><span>Seconds</span></div>
+          </div>
+          <p class="countdown-message" id="countdown-message" hidden>Until we celebrate together</p>
+        </section>
+
+        <section class="page-section" id="teaser-step" aria-labelledby="teaser-title">
           <p class="eyebrow">A little preview of our celebration</p>
-          <h2 id="teaser-title" tabindex="-1">Our wedding teaser</h2>
+          <h2 id="teaser-title">Our wedding teaser</h2>
           <video class="teaser-video" id="teaser-video" controls playsinline preload="metadata" hidden></video>
           <div class="teaser-placeholder" id="teaser-placeholder">
             <span aria-hidden="true">▶</span>
             <p>Our wedding teaser will be shared here soon.</p>
           </div>
-        </div>
-        <nav class="step-navigation" aria-label="Invitation navigation">
-          <button class="button button-secondary" type="button" data-show-step="0">Back</button>
-          <button class="button" type="button" data-show-step="2">Next: Wedding location</button>
-        </nav>
-      </section>
+        </section>
 
-      <section class="invitation-step" id="location-step" aria-labelledby="location-title" hidden>
-        <div class="detail-card location-card">
-          <p class="eyebrow">We can’t wait to celebrate with you</p>
-          <h2 id="location-title" tabindex="-1">Wedding location</h2>
-          <p class="venue-name" id="venue-name">5th Lane, Cloughpet</p>
-          <p class="venue-address" id="venue-address">East Kammapalem, Ongole, Andhra Pradesh 523001</p>
-          <a class="button map-link" id="map-link" href="#" target="_blank" rel="noopener noreferrer">
-            Open location in Maps
+        <section class="page-section location-card" id="location-step" aria-labelledby="location-title">
+          <p class="eyebrow">Location</p>
+          <h2 id="location-title">How to Reach</h2>
+          <a class="map-preview" id="map-preview" href="#" target="_blank" rel="noopener noreferrer">
+            <svg class="map-art" viewBox="0 0 620 300" role="img" aria-label="Illustrated map preview showing the route to the venue">
+              <rect width="620" height="300" fill="#fbe8f0"/>
+              <path d="M0 54 150 32l54 50-30 47-174 14ZM372 14l248 20v84l-164 18-56-50ZM0 220l106-19 82 48-38 51H0ZM428 211l192-40v129H395Z" fill="#f7d8e5" opacity=".8"/>
+              <path d="M-20 177C92 132 107 93 204 92s130 66 218 51 115-75 226-74M74 321c28-74 57-108 92-133s41-53 34-103M350-20c-5 75 28 116 53 157s31 92 19 183M-20 238c118-23 199-6 265 15s133 20 222-15 119-35 173-35" fill="none" stroke="#fff9fc" stroke-width="18" stroke-linecap="round"/>
+              <path d="M132 224c53-55 72-105 145-105s116 42 180 28 78-36 107-78" fill="none" stroke="#c34d77" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/>
+              <circle cx="132" cy="224" r="8" fill="#d9a83f"/>
+              <path d="M564 52c-19 0-34 15-34 34 0 27 34 66 34 66s34-39 34-66c0-19-15-34-34-34Z" fill="#922e55"/>
+              <circle cx="564" cy="86" r="11" fill="#fff7fa"/>
+              <text x="54" y="77" fill="#c694a8" font-family="Arial, sans-serif" font-size="12" letter-spacing="3">CLOUGHPET</text>
+              <text x="390" y="231" fill="#c694a8" font-family="Arial, sans-serif" font-size="12" letter-spacing="3">EAST KAMMAPALEM</text>
+            </svg>
+            <span class="map-preview-label">
+              <strong id="map-venue-label">5th Lane, Cloughpet</strong>
+              <span>Tap to open in Maps</span>
+            </span>
           </a>
-        </div>
-        <nav class="step-navigation" aria-label="Invitation navigation">
-          <button class="button button-secondary" type="button" data-show-step="1">Back</button>
-          <button class="button" type="button" data-show-step="3">Next: Our families</button>
-        </nav>
-      </section>
+          <div class="location-details">
+            <h3 class="venue-name" id="venue-name">5th Lane, Cloughpet</h3>
+            <p class="venue-address" id="venue-address">East Kammapalem, Ongole, Andhra Pradesh 523001</p>
+            <div class="location-actions">
+              <a class="button map-link" id="map-link" href="#" target="_blank" rel="noopener noreferrer">
+                <span aria-hidden="true">➤</span> Get directions
+              </a>
+              <button class="button copy-address-button" id="copy-address" type="button">
+                Copy address
+              </button>
+            </div>
+            <p class="copy-status" id="copy-status" aria-live="polite"></p>
+          </div>
+        </section>
 
-      <section class="invitation-step" id="family-step" aria-labelledby="family-title" hidden>
-        <div class="detail-card family-card">
+        <section class="page-section family-card" id="family-step" aria-labelledby="family-title">
           <p class="eyebrow">With love and blessings</p>
-          <h2 id="family-title" tabindex="-1">Invited by our families</h2>
+          <h2 id="family-title">Invited by our families</h2>
           <div class="family-list">
             <article>
               <p class="family-label">Manoj’s parents</p>
-              <p class="family-names" id="groom-parents">Manoj’s family</p>
+              <p class="family-names" id="groom-parents">Mudda Sumalatha<br>Mudda Farncis</p>
             </article>
             <article>
               <p class="family-label">Alekhya’s parents</p>
-              <p class="family-names" id="bride-parents">Alekhya’s family</p>
+              <p class="family-names" id="bride-parents">Jadi Suvarna<br>Jadi Nagaraju</p>
             </article>
           </div>
+          <div class="special-inviter">
+            <p class="family-label">Specially invited by</p>
+            <p class="family-names" id="special-inviters">Gutti Balaji<br>Gutti Sujatha</p>
+          </div>
           <p class="closing">We would be delighted to celebrate with you.</p>
-        </div>
-        <nav class="step-navigation" aria-label="Invitation navigation">
-          <button class="button button-secondary" type="button" data-show-step="2">Back</button>
-          <button class="button" type="button" data-show-step="0">Back to the beginning</button>
-        </nav>
-      </section>
+        </section>
 
-      <footer>
-        <p>Made with love. We can’t wait to see you.</p>
-      </footer>
+        <footer>
+          <p>Made with love. We can’t wait to see you.</p>
+        </footer>
+      </div>
     </main>
   </body>
 </html>
